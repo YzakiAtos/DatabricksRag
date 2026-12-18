@@ -1,0 +1,49 @@
+resources:
+  jobs:
+    rag_pipeline:
+      name: rag-insurance-pipeline
+      description: >-
+        Generates the synthetic policy PDFs into the raw volume, creates/syncs the
+        Agent Bricks Knowledge Assistant and evaluates it with MLflow GenAI.
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+            dependencies:
+              - plutoprint>=0.24
+              - databricks-sdk>=0.60.0
+              - mlflow[databricks]>=3.1
+
+      tasks:
+        - task_key: generate_policy_pdfs
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/data_generation/generate_policies.py
+            parameters:
+              - --output
+              - /Volumes/${var.catalog}/${var.schema}/${var.volume}
+
+        - task_key: setup_knowledge_assistant
+          depends_on:
+            - task_key: generate_policy_pdfs
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/knowledge_assistant/setup_knowledge_assistant.py
+            parameters:
+              - --name
+              - ${var.ka_name}
+              - --volume-path
+              - /Volumes/${var.catalog}/${var.schema}/${var.volume}/
+
+        - task_key: evaluate_knowledge_assistant
+          depends_on:
+            - task_key: setup_knowledge_assistant
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/evaluation/evaluate_knowledge_assistant.py
+            parameters:
+              - --endpoint
+              - "{{tasks.setup_knowledge_assistant.values.endpoint_name}}"
+              - --experiment
+              - ${workspace.root_path}/ka-evaluation

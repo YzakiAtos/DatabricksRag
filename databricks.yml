@@ -1,0 +1,43 @@
+# Declarative Automation Bundle (Asset Bundle) for the insurance policy RAG.
+#
+#   databricks bundle validate -t dev
+#   databricks bundle deploy   -t dev
+#   databricks bundle run rag_pipeline -t dev   # PDFs -> Knowledge Assistant -> evaluation
+#   databricks bundle run policy_chat  -t dev   # start the chat app
+bundle:
+  name: databricks-rag
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: insurance
+  schema:
+    description: Schema holding the raw documents volume
+    default: rag
+  volume:
+    description: Volume holding the policy PDFs
+    default: raw
+  ka_name:
+    description: Display name of the Agent Bricks Knowledge Assistant
+    default: insurance-policy-assistant
+  ka_endpoint_name:
+    description: >-
+      Serving endpoint of the Knowledge Assistant (created by the setup task, then
+      pinned here so the app can declare it as a resource).
+    default: ka-9e65dc3b-endpoint
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405606512075107.7.azuredatabricks.net
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405606512075107.7.azuredatabricks.net
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

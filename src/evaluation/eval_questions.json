@@ -1,0 +1,35 @@
+[
+  {"source": "Policy.pdf", "question": "In the Premier policy, how many days of post-hospitalization medical expenses are covered?", "expected_fact": "180 days immediately following discharge"},
+  {"source": "Policy.pdf", "question": "What is the waiting period for pre-existing diseases under the Premier Insurance Policy?", "expected_fact": "36 months of continuous coverage (Code-Excl01)"},
+  {"source": "Policy.pdf", "question": "What discount does the AdvantAGE benefit give in the Premier policy?", "expected_fact": "10% discount on base premium if the eldest insured person is 35 years or younger at inception"},
+  {"source": "Policy.pdf", "question": "What is the maximum risk loading on premium in the Premier policy?", "expected_fact": "180%"},
+
+  {"source": "policy1.pdf", "question": "What is the cataract sub-limit in the Contoso Essential Health Plan?", "expected_fact": "INR 25,000 per eye"},
+  {"source": "policy1.pdf", "question": "How long are pre-hospitalization expenses covered under the Essential Health Plan?", "expected_fact": "30 days before admission (post-hospitalization 60 days)"},
+  {"source": "policy1.pdf", "question": "What is the maximum cumulative bonus in the Essential Health Plan?", "expected_fact": "10% of Base Sum Insured per claim-free year, maximum 50%"},
+  {"source": "policy1.pdf", "question": "Within how many days must reimbursement documents be submitted under the Essential Health Plan?", "expected_fact": "Within 15 days of discharge"},
+
+  {"source": "policy2.pdf", "question": "What is the mandatory co-payment in the Senior Care Health Plan?", "expected_fact": "20% on all claims (30% if treated outside the opted zone)"},
+  {"source": "policy2.pdf", "question": "What is the air ambulance limit in the Senior Care plan?", "expected_fact": "Up to INR 2,50,000 once per policy year"},
+  {"source": "policy2.pdf", "question": "What is the waiting period for pre-existing diseases in the Senior Care plan?", "expected_fact": "12 months"},
+  {"source": "policy2.pdf", "question": "How many outpatient dialysis sessions are covered per year in the Senior Care plan?", "expected_fact": "Maximum 104 sessions per year at INR 1,500 per session"},
+
+  {"source": "policy3.pdf", "question": "What is the survival period in the Critical Illness Shield?", "expected_fact": "15 days after the first diagnosis"},
+  {"source": "policy3.pdf", "question": "How many critical illnesses does Plan Gold cover in the Critical Illness Shield?", "expected_fact": "32 critical illnesses (Plan Silver covers 15)"},
+  {"source": "policy3.pdf", "question": "How much is paid for early-stage cancer under the Critical Illness Shield Gold plan?", "expected_fact": "25% of the Sum Insured, maximum INR 5,00,000"},
+
+  {"source": "policy4.pdf", "question": "What does Fabrikam Travel Protect pay for baggage delay on the Gold plan?", "expected_fact": "USD 200 if checked-in baggage is delayed more than 12 hours"},
+  {"source": "policy4.pdf", "question": "What is the medical expenses limit of the Platinum travel plan?", "expected_fact": "USD 500,000 with USD 100 deductible"},
+  {"source": "policy4.pdf", "question": "What is the 24x7 travel assistance phone number?", "expected_fact": "+91-124-466-7700"},
+  {"source": "policy4.pdf", "question": "Within how many days of returning to India must a travel claim be intimated?", "expected_fact": "Within 30 days; documents within 60 days"},
+
+  {"source": "policy5.pdf", "question": "What is the No Claim Bonus after 3 consecutive claim-free years in the Motor Secure policy?", "expected_fact": "35%"},
+  {"source": "policy5.pdf", "question": "What depreciation applies to rubber and plastic parts in the Motor Secure policy?", "expected_fact": "50%"},
+  {"source": "policy5.pdf", "question": "What is the compulsory deductible for a car above 1500 cc?", "expected_fact": "INR 2,000"},
+  {"source": "policy5.pdf", "question": "When is a car treated as a Constructive Total Loss?", "expected_fact": "When retrieval and repair cost exceeds 75% of the IDV"},
+
+  {"source": "policy6.pdf", "question": "What is the limit for jewellery in the Home Shield policy?", "expected_fact": "20% of Contents Sum Insured, maximum INR 5,00,000"},
+  {"source": "policy6.pdf", "question": "How long can the home stay unoccupied before cover is affected in Home Shield?", "expected_fact": "30 consecutive days"},
+  {"source": "policy6.pdf", "question": "What is the excess for earthquake and flood claims in Home Shield?", "expected_fact": "INR 10,000 per claim"},
+  {"source": "policy6.pdf", "question": "How is the structure sum insured calculated in Home Shield?", "expected_fact": "Built-up area x INR 2,400 per sq. ft., minimum INR 10 lacs"}
+]

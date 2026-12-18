@@ -1,0 +1,12 @@
+resources:
+  apps:
+    policy_chat:
+      name: insurance-policy-chat
+      description: Chat interface for the insurance policy Knowledge Assistant (Agent Bricks)
+      source_code_path: ../src/app
+      resources:
+        - name: serving-endpoint
+          description: Agent Bricks Knowledge Assistant endpoint
+          serving_endpoint:
+            name: ${var.ka_endpoint_name}
+            permission: CAN_QUERY
